@@ -1,0 +1,32 @@
+# Keeps files out of the image (Dockerfile does `COPY . .`).
+# The bind mount in docker-compose.yaml (.:/app) isn't affected by this file,
+# so the containers still read .env from the project folder at runtime.
+
+# Secrets / local config
+.env
+.env.*
+
+# Docs and screenshots
+docs/
+README.md
+TODO.md
+
+# Host-side tools (run outside the containers)
+tools/
+
+# Git
+.git
+.gitattributes
+.gitignore
+
+# Docker
+.dockerignore
+Dockerfile
+docker-compose.yaml
+
+# Local clutter
+**/__pycache__
+**/*.py[cod]
+**/.DS_Store
+.venv
+venv
